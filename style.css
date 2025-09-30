@@ -1,0 +1,28 @@
+body {
+  font-family: "Inter", sans-serif;
+}
+/* Custom colors based on the logo */
+.bg-brand-yellow {
+  background-color: #f3b63a;
+}
+.bg-brand-teal {
+  background-color: #0c8a8a;
+}
+.text-brand-yellow {
+  color: #f3b63a;
+}
+.text-brand-teal {
+  color: #0c8a8a;
+}
+.border-brand-yellow {
+  border-color: #f3b63a;
+}
+.border-brand-teal {
+  border-color: #0c8a8a;
+}
+.hover\:bg-brand-yellow-dark:hover {
+  background-color: #e0a830;
+}
+.hover\:bg-brand-teal-dark:hover {
+  background-color: #0a7070;
+}

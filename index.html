@@ -4,42 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rent zoo - Heavy Equipment Rental On-Demand</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-      body {
-        font-family: "Inter", sans-serif;
-      }
-      /* Custom colors based on the logo */
-      .bg-brand-yellow {
-        background-color: #f3b63a;
-      }
-      .bg-brand-teal {
-        background-color: #0c8a8a;
-      }
-      .text-brand-yellow {
-        color: #f3b63a;
-      }
-      .text-brand-teal {
-        color: #0c8a8a;
-      }
-      .border-brand-yellow {
-        border-color: #f3b63a;
-      }
-      .border-brand-teal {
-        border-color: #0c8a8a;
-      }
-      .hover\:bg-brand-yellow-dark:hover {
-        background-color: #e0a830;
-      }
-      .hover\:bg-brand-teal-dark:hover {
-        background-color: #0a7070;
-      }
-    </style>
   </head>
   <body class="bg-gray-50 text-gray-800">
     <!-- Header -->
@@ -426,17 +397,6 @@
         </div>
       </div>
     </footer>
-
-    <script>
-      // Initialize Lucide icons
-      lucide.createIcons();
-
-      // Mobile menu toggle
-      const menuBtn = document.getElementById("menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      menuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
