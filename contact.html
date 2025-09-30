@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Support - Rent zoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        /* Colors extracted from the provided logo */
+        --brand-yellow: #f3b63a;
+        --brand-teal: #0c8a8a;
+        --brand-teal-dark: #0a7070;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .bg-brand-yellow {
+        background-color: var(--brand-yellow);
+      }
+      .bg-brand-teal {
+        background-color: var(--brand-teal);
+      }
+      .text-brand-yellow {
+        color: var(--brand-yellow);
+      }
+      .text-brand-teal {
+        color: var(--brand-teal);
+      }
+      .border-brand-teal {
+        border-color: var(--brand-teal);
+      }
+      .hover\:bg-brand-teal-dark:hover {
+        background-color: var(--brand-teal-dark);
+      }
+      .ring-brand-teal:focus {
+        --tw-ring-color: var(--brand-teal);
+      }
+      .form-input {
+        @apply w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-teal focus:border-brand-teal transition;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-gray-700 mb-1;
+      }
+      /* Styles for FAQ accordion */
+      .faq-item .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      .faq-item.open .faq-answer {
+        max-height: 200px; /* Adjust as needed */
+        margin-top: 1rem;
+      }
+      .faq-item .icon-plus {
+        display: block;
+      }
+      .faq-item .icon-minus {
+        display: none;
+      }
+      .faq-item.open .icon-plus {
+        display: none;
+      }
+      .faq-item.open .icon-minus {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <nav
+        class="container mx-auto px-6 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAJADASIAAhEBAxEB/8QAGwABAQACAwEAAAAAAAAAAAAAAAECBAMFBgf/xAAzEAABAwIDBgMGBgMAAAAAAAAAAQIDAAQREjEFBiJBExRRYXEVMoGRIiNyobHBQtFSYv/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwD7NAEATAGYQBBgAgCANxQBEyACIAIgAiACIAIgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa66MXvY0jYgCIACIAIgAgCAaACIAIgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCIIa69y97GkbEAREAREAREAREAREAREAREAREAREAREAREAREAREAREAREARBDXXuXvY0jYgCIACIAIgAgCANxQBEyACIAIgAgAgAgCABIAggAggAgCABIAAgAgAgAgAgAgAgAgAgAgAgAgAgCABIAAgCABIAIgAgAgAgAgAgCBCAIgAgAgAgAgAgAgAgAgAgAgAgCABIAAgAgAgAgAgAgAgCII="
+            alt="Rent zoo Logo"
+            class="h-12 w-auto"
+          />
+        </div>
+        <a
+          href="index.html"
+          class="text-gray-600 hover:text-brand-teal font-semibold"
+          >Back to Home</a
+        >
+      </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-bold text-brand-teal mb-2">
+            Get in Touch
+          </h1>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            We're here to help! Whether you have a question about our services,
+            a billing inquiry, or need support with a trip, you can reach us
+            through the channels below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Contact Form -->
+          <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-xl">
+            <div id="contact-form-container">
+              <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                Send Us a Message
+              </h2>
+              <form id="contact-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" id="name" class="form-input" required />
+                  </div>
+                  <div>
+                    <label for="email" class="form-label">Email Address</label>
+                    <input
+                      type="email"
+                      id="email"
+                      class="form-input"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="mb-6">
+                  <label for="subject" class="form-label">Subject</label>
+                  <input type="text" id="subject" class="form-input" required />
+                </div>
+                <div class="mb-6">
+                  <label for="message" class="form-label">Your Message</label>
+                  <textarea
+                    id="message"
+                    rows="5"
+                    class="form-input"
+                    required
+                  ></textarea>
+                </div>
+                <div class="text-right">
+                  <button
+                    type="submit"
+                    class="bg-brand-yellow text-white font-extrabold py-3 px-8 rounded-lg shadow-lg hover:opacity-90 transition duration-300"
+                  >
+                    Send Message
+                  </button>
+                </div>
+              </form>
+            </div>
+            <!-- Form Success Message -->
+            <div id="form-success" class="hidden text-center py-10">
+              <div
+                class="bg-brand-teal text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i data-lucide="mail-check" class="w-12 h-12"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-brand-teal mb-2">
+                Message Sent!
+              </h2>
+              <p class="text-gray-600 text-lg">
+                Thank you for contacting us. We'll get back to you as soon as
+                possible.
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="space-y-8">
+            <div class="bg-white p-6 rounded-2xl shadow-xl">
+              <h3 class="text-xl font-bold text-gray-800 mb-4">
+                Contact Information
+              </h3>
+              <div class="space-y-4 text-gray-600">
+                <div class="flex items-start">
+                  <i
+                    data-lucide="phone"
+                    class="w-5 h-5 text-brand-teal mt-1 mr-3 flex-shrink-0"
+                  ></i>
+                  <span>+91 7013708828 (24/7 Support)</span>
+                </div>
+                <div class="flex items-start">
+                  <i
+                    data-lucide="mail"
+                    class="w-5 h-5 text-brand-teal mt-1 mr-3 flex-shrink-0"
+                  ></i>
+                  <span>rentzoorentals@gmail.com</span>
+                </div>
+                <div class="flex items-start">
+                  <i
+                    data-lucide="map-pin"
+                    class="w-5 h-5 text-brand-teal mt-1 mr-3 flex-shrink-0"
+                  ></i>
+                  <span
+                    >IIT BOMBAY, SINE Building, Powai, kanjurmarg East Mumbai
+                    -400076 India</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mt-16">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-teal mb-2">
+              Frequently Asked Questions
+            </h2>
+            <p class="text-lg text-gray-600">
+              Find quick answers to common questions.
+            </p>
+          </div>
+          <div class="max-w-4xl mx-auto space-y-4" id="faq-container">
+            <!-- FAQs will be injected by JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+
+      // Contact form submission
+      const contactFormContainer = document.getElementById(
+        "contact-form-container"
+      );
+      const contactForm = document.getElementById("contact-form");
+      const formSuccess = document.getElementById("form-success");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        contactFormContainer.classList.add("hidden");
+        formSuccess.classList.remove("hidden");
+        lucide.createIcons(); // Redraw icons in the success message
+      });
+
+      // FAQ Data and Logic
+      const faqs = [
+        {
+          question: "How do I book equipment?",
+          answer:
+            "You can book equipment through our app by setting your location, choosing your desired vehicle, selecting the rental duration (hourly, daily, weekly, or monthly), and confirming your booking.",
+        },
+        {
+          question: "What payment methods do you accept?",
+          answer:
+            "We support multiple payment options, including credit/debit cards, UPI, and other online payment methods. You can save your card details securely in the app for automatic payment upon trip completion.",
+        },
+        {
+          question: "Can I book a ride for a later date?",
+          answer:
+            "Yes! The 'Book Later' feature allows you to schedule a booking up to 10 days in advance. Simply select the date and time you need the equipment.",
+        },
+        {
+          question: "How can I get a legal invoice for my trip?",
+          answer:
+            "You receive an email with bill details after every trip. For a detailed legal invoice with a tax breakdown, go to the 'Support' section for that specific trip in your app and select 'I need a copy of my invoice'.",
+        },
+        {
+          question: "What safety features are available?",
+          answer:
+            "Your safety is our priority. During a trip, an emergency button is available in the app with options to contact the police or our 24/7 support team. You can also share your live trip details with others.",
+        },
+      ];
+
+      const faqContainer = document.getElementById("faq-container");
+
+      faqs.forEach((faq) => {
+        const item = document.createElement("div");
+        item.className =
+          "faq-item bg-white p-6 rounded-xl shadow-md cursor-pointer";
+        item.innerHTML = `
+                <div class="faq-question flex justify-between items-center">
+                    <h4 class="text-lg font-semibold text-gray-800">${faq.question}</h4>
+                    <div class="transform transition-transform duration-300">
+                        <i data-lucide="plus" class="icon-plus w-6 h-6 text-brand-teal"></i>
+                        <i data-lucide="minus" class="icon-minus w-6 h-6 text-brand-teal"></i>
+                    </div>
+                </div>
+                <div class="faq-answer text-gray-600">
+                    <p>${faq.answer}</p>
+                </div>
+            `;
+        faqContainer.appendChild(item);
+      });
+
+      // FAQ Accordion functionality
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          // Close other open items
+          document.querySelectorAll(".faq-item.open").forEach((openItem) => {
+            if (openItem !== item) {
+              openItem.classList.remove("open");
+            }
+          });
+          // Toggle the clicked item
+          item.classList.toggle("open");
+        });
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

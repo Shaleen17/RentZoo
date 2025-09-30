@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rent zoo - Heavy Equipment Rental On-Demand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Custom colors based on the logo */
+      .bg-brand-yellow {
+        background-color: #f3b63a;
+      }
+      .bg-brand-teal {
+        background-color: #0c8a8a;
+      }
+      .text-brand-yellow {
+        color: #f3b63a;
+      }
+      .text-brand-teal {
+        color: #0c8a8a;
+      }
+      .border-brand-yellow {
+        border-color: #f3b63a;
+      }
+      .border-brand-teal {
+        border-color: #0c8a8a;
+      }
+      .hover\:bg-brand-yellow-dark:hover {
+        background-color: #e0a830;
+      }
+      .hover\:bg-brand-teal-dark:hover {
+        background-color: #0a7070;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full z-20 top-0">
+      <nav
+        class="container mx-auto px-6 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <!-- Logo from uploaded file -->
+          <img
+            src="Screenshot 2025-09-30 193025.png"
+            alt="Rent zoo Logo"
+            class="h-12 w-auto"
+          />
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#" class="text-gray-600 hover:text-brand-teal font-semibold"
+            >Home</a
+          >
+          <a
+            href="#services"
+            class="text-gray-600 hover:text-brand-teal font-semibold"
+            >Services</a
+          >
+          <a
+            href="#how-it-works"
+            class="text-gray-600 hover:text-brand-teal font-semibold"
+            >How It Works</a
+          >
+          <a
+            href="#partner"
+            class="text-gray-600 hover:text-brand-teal font-semibold"
+            >For Partners</a
+          >
+          <a
+            href="#contact"
+            class="text-gray-600 hover:text-brand-teal font-semibold"
+            >Contact</a
+          >
+        </div>
+        <div class="hidden md:flex items-center">
+          <a
+            href="#"
+            class="bg-brand-teal text-white font-bold py-2 px-5 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+            >Download App</a
+          >
+        </div>
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-gray-600 focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </nav>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white">
+        <a href="#" class="block py-2 px-4 text-sm hover:bg-gray-100">Home</a>
+        <a href="#services" class="block py-2 px-4 text-sm hover:bg-gray-100"
+          >Services</a
+        >
+        <a
+          href="#how-it-works"
+          class="block py-2 px-4 text-sm hover:bg-gray-100"
+          >How It Works</a
+        >
+        <a href="#partner" class="block py-2 px-4 text-sm hover:bg-gray-100"
+          >For Partners</a
+        >
+        <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-100"
+          >Contact</a
+        >
+        <div class="p-4">
+          <a
+            href="#"
+            class="w-full text-center bg-brand-teal text-white font-bold py-2 px-5 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300 block"
+            >Download App</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="pt-20">
+      <section class="bg-brand-yellow text-white">
+        <div class="container mx-auto px-6 py-24 text-center">
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+            Heavy Equipment Rentals, Simplified.
+          </h1>
+          <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">
+            Get instant access to JCBs, Excavators, Tippers, and Cranes. Book by
+            the hour, day, or week with just a few taps.
+          </p>
+          <div class="flex justify-center items-center space-x-4">
+            <a
+              href="book.html"
+              class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-xl hover:bg-brand-teal-dark transition duration-300 transform hover:scale-105"
+              >Book Your Equipment</a
+            >
+            <a
+              href="#partner"
+              class="bg-white text-brand-teal font-bold py-3 px-8 rounded-lg shadow-xl hover:bg-gray-100 transition duration-300 transform hover:scale-105"
+              >Become a Partner</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="py-20">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-teal">
+              Our Fleet of Equipment
+            </h2>
+            <p class="text-gray-600 mt-2">
+              The right tool for every job, available on demand.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Service Card 1 -->
+            <div
+              class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:-translate-y-2 transition duration-300"
+            >
+              <div class="bg-brand-yellow inline-block p-4 rounded-full mb-4">
+                <i data-lucide="tractor" class="w-10 h-10 text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">JCB & Excavators</h3>
+              <p class="text-gray-600">
+                Powerful and versatile machines for all your digging and
+                earthmoving needs.
+              </p>
+            </div>
+            <!-- Service Card 2 -->
+            <div
+              class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:-translate-y-2 transition duration-300"
+            >
+              <div class="bg-brand-yellow inline-block p-4 rounded-full mb-4">
+                <i data-lucide="truck" class="w-10 h-10 text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Tippers & Lorries</h3>
+              <p class="text-gray-600">
+                Reliable transportation for materials, debris, and heavy loads
+                to and from your site.
+              </p>
+            </div>
+            <!-- Service Card 3 -->
+            <div
+              class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:-translate-y-2 transition duration-300"
+            >
+              <div class="bg-brand-yellow inline-block p-4 rounded-full mb-4">
+                <i data-lucide="construction" class="w-10 h-10 text-white"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Cranes</h3>
+              <p class="text-gray-600">
+                Lift and place heavy materials with precision and safety using
+                our range of cranes.
+              </p>
+            </div>
+            <!-- Service Card 4 -->
+            <div
+              class="bg-white rounded-lg shadow-lg p-6 text-center transform hover:-translate-y-2 transition duration-300"
+            >
+              <div class="bg-brand-yellow inline-block p-4 rounded-full mb-4">
+                <i
+                  data-lucide="more-horizontal"
+                  class="w-10 h-10 text-white"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold mb-2">And More</h3>
+              <p class="text-gray-600">
+                Explore our app for a complete list of available construction
+                and industrial equipment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-teal">
+              Get Started in 3 Easy Steps
+            </h2>
+            <p class="text-gray-600 mt-2">
+              Renting equipment has never been this simple.
+            </p>
+          </div>
+          <div
+            class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16"
+          >
+            <!-- Step 1 -->
+            <div class="text-center max-w-xs">
+              <div
+                class="bg-brand-teal text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+              >
+                1
+              </div>
+              <h3 class="text-xl font-bold mb-2">Set Your Location</h3>
+              <p class="text-gray-600">
+                Use our map to pinpoint your exact worksite for precise
+                delivery.
+              </p>
+            </div>
+            <!-- Step 2 -->
+            <div class="text-center max-w-xs">
+              <div
+                class="bg-brand-teal text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+              >
+                2
+              </div>
+              <h3 class="text-xl font-bold mb-2">Choose & Book</h3>
+              <p class="text-gray-600">
+                Select your equipment and choose your rental duration: hourly,
+                daily, or monthly.
+              </p>
+            </div>
+            <!-- Step 3 -->
+            <div class="text-center max-w-xs">
+              <div
+                class="bg-brand-teal text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4"
+              >
+                3
+              </div>
+              <h3 class="text-xl font-bold mb-2">Track Your Rental</h3>
+              <p class="text-gray-600">
+                Get real-time updates on your equipment's arrival and track its
+                progress live on the app.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Section -->
+      <section id="partner" class="bg-brand-yellow">
+        <div class="container mx-auto px-6 py-20">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 text-white">
+              <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                Maximize Your Equipment's Potential
+              </h2>
+              <p class="mb-6 opacity-90">
+                Join Rent zoo as a partner and turn your idle equipment into a
+                revenue-generating asset. We connect you with a vast network of
+                customers, handle the bookings, and ensure timely payments.
+              </p>
+              <ul class="space-y-3 mb-8">
+                <li class="flex items-start">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-6 h-6 text-brand-teal mr-2 mt-1"
+                  ></i
+                  ><span>Get more rental jobs and increase your income.</span>
+                </li>
+                <li class="flex items-start">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-6 h-6 text-brand-teal mr-2 mt-1"
+                  ></i
+                  ><span
+                    >Manage your fleet and bookings with our easy-to-use Partner
+                    App.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-6 h-6 text-brand-teal mr-2 mt-1"
+                  ></i
+                  ><span
+                    >Receive secure and guaranteed payments for every completed
+                    job.</span
+                  >
+                </li>
+              </ul>
+              <a
+                href="signUp.html"
+                class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-xl hover:bg-brand-teal-dark transition duration-300 transform hover:scale-105"
+                >Sign Up as a Partner</a
+              >
+            </div>
+            <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
+              <img
+                src="https://placehold.co/500x400/0c8a8a/FFFFFF?text=Partner+App"
+                alt="Rent zoo Partner App"
+                class="rounded-lg shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-20">
+        <div class="container mx-auto px-6 text-center">
+          <h2 class="text-3xl md:text-4xl font-bold text-brand-teal">
+            Have Questions?
+          </h2>
+          <p class="text-gray-600 mt-2 mb-8">
+            Our team is available 24/7 to assist you. Contact us for any
+            inquiries.
+          </p>
+          <a
+            href="contact.html"
+            class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+            >Contact Support</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+      <div class="container mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <img
+              src="Screenshot 2025-09-30 193025.png"
+              alt="Rent zoo Logo"
+              class="h-12 mb-4"
+            />
+            <p class="text-gray-400 max-w-xs">
+              The future of equipment rental. Fast, reliable, and available 24/7
+              right from your pocket.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="#" class="hover:text-brand-yellow">Home</a></li>
+              <li>
+                <a href="#services" class="hover:text-brand-yellow">Services</a>
+              </li>
+              <li>
+                <a href="#partner" class="hover:text-brand-yellow"
+                  >Become a Partner</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-brand-yellow">Terms of Service</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Our Fleet</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>JCB & Excavators</li>
+              <li>Tippers & Lorries</li>
+              <li>Cranes</li>
+              <li>More</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a
+                href="https://www.facebook.com/rentzoo"
+                class="text-gray-400 hover:text-white"
+                ><i data-lucide="facebook" class="w-6 h-6"></i
+              ></a>
+              <a
+                href="https://www.x.com/rentzoorentals"
+                class="text-gray-400 hover:text-white"
+                ><i data-lucide="twitter" class="w-6 h-6"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/rentzoo_rentals/"
+                class="text-gray-400 hover:text-white"
+                ><i data-lucide="instagram" class="w-6 h-6"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/company/rentzoo/"
+                class="text-gray-400 hover:text-white"
+                ><i data-lucide="linkedin" class="w-6 h-6"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500 text-sm"
+        >
+          &copy; 2025 Rentzoo. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>

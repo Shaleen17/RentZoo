@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Equipment - Rent zoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Leaflet.js CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <style>
+      :root {
+        /* Colors extracted from the provided logo */
+        --brand-yellow: #f3b63a;
+        --brand-teal: #0c8a8a;
+        --brand-teal-dark: #0a7070;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .bg-brand-yellow {
+        background-color: var(--brand-yellow);
+      }
+      .bg-brand-teal {
+        background-color: var(--brand-teal);
+      }
+      .text-brand-yellow {
+        color: var(--brand-yellow);
+      }
+      .text-brand-teal {
+        color: var(--brand-teal);
+      }
+      .border-brand-teal {
+        border-color: var(--brand-teal);
+      }
+      .hover\:bg-brand-teal-dark:hover {
+        background-color: var(--brand-teal-dark);
+      }
+      .ring-brand-teal:focus {
+        --tw-ring-color: var(--brand-teal);
+      }
+      .step {
+        display: none;
+      }
+      .step.active {
+        display: block;
+      }
+      .equipment-card.selected {
+        border-color: var(--brand-teal);
+        box-shadow: 0 0 0 3px rgba(12, 138, 138, 0.3);
+      }
+      .duration-tab.selected {
+        background-color: var(--brand-teal);
+        color: white;
+      }
+      /* Leaflet map container height */
+      .leaflet-container {
+        height: 100%;
+        width: 100%;
+        border-radius: 0.5rem; /* 8px */
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <nav
+        class="container mx-auto px-6 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <!-- Logo from uploaded file -->
+          <img src="Screenshot 2025-09-30 193025.png" class="h-12 w-auto" />
+        </div>
+        <a
+          href="index.html"
+          class="text-gray-600 hover:text-brand-teal font-semibold"
+          >Back to Home</a
+        >
+      </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+      <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+        <div id="booking-form">
+          <!-- Step 1: Location -->
+          <div id="step-1" class="step active">
+            <h2 class="text-3xl font-bold text-brand-teal mb-2">
+              Set Your Worksite Location
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Enter the address or drag the pin to your exact location.
+            </p>
+            <div class="mb-4">
+              <label
+                for="location"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Worksite Address</label
+              >
+              <input
+                type="text"
+                id="location"
+                value="Mumbai, Maharashtra, India"
+                class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-teal focus:border-brand-teal"
+              />
+            </div>
+            <div class="mb-6 h-64 md:h-80 bg-gray-200 rounded-lg">
+              <div id="map"></div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                onclick="nextStep(2)"
+                class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+              >
+                Next: Choose Equipment
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Equipment & Duration -->
+          <div id="step-2" class="step">
+            <h2 class="text-3xl font-bold text-brand-teal mb-2">
+              Choose Equipment & Duration
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Select the equipment you need and for how long.
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+              Select Equipment Type
+            </h3>
+            <div
+              id="equipment-selection"
+              class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
+            >
+              <!-- Equipment Cards will be injected by JS -->
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+              Select Rental Duration
+            </h3>
+            <div
+              class="flex flex-col sm:flex-row rounded-lg border border-gray-300 mb-4"
+            >
+              <button
+                data-duration="Hourly"
+                class="duration-tab flex-1 p-3 font-semibold text-gray-700 hover:bg-gray-200 transition sm:rounded-l-lg"
+              >
+                Hourly
+              </button>
+              <button
+                data-duration="Daily"
+                class="duration-tab flex-1 p-3 font-semibold text-gray-700 hover:bg-gray-200 transition border-t border-b sm:border-t-0 sm:border-b-0 sm:border-l sm:border-r border-gray-300"
+              >
+                Daily
+              </button>
+              <button
+                data-duration="Weekly"
+                class="duration-tab flex-1 p-3 font-semibold text-gray-700 hover:bg-gray-200 transition"
+              >
+                Weekly
+              </button>
+              <button
+                data-duration="Monthly"
+                class="duration-tab flex-1 p-3 font-semibold text-gray-700 hover:bg-gray-200 transition border-t sm:border-t-0 sm:border-l border-gray-300 sm:rounded-r-lg"
+              >
+                Monthly
+              </button>
+            </div>
+
+            <div class="mb-6">
+              <label
+                for="duration-value"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Number of <span id="duration-unit">Hours</span></label
+              >
+              <input
+                type="number"
+                id="duration-value"
+                value="1"
+                min="1"
+                class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-teal focus:border-brand-teal"
+              />
+            </div>
+
+            <div class="flex justify-between">
+              <button
+                onclick="prevStep(1)"
+                class="bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg hover:bg-gray-400 transition duration-300"
+              >
+                Back
+              </button>
+              <button
+                onclick="nextStep(3)"
+                class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+              >
+                Next: Review & Confirm
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Confirmation -->
+          <div id="step-3" class="step">
+            <h2 class="text-3xl font-bold text-brand-teal mb-6">
+              Review Your Booking
+            </h2>
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-6">
+              <div id="booking-summary">
+                <!-- Summary will be injected by JS -->
+              </div>
+              <div class="border-t border-gray-200 mt-4 pt-4">
+                <div
+                  class="flex justify-between items-center text-xl font-bold"
+                >
+                  <span>Fare Estimate</span>
+                  <span id="fare-estimate">$0.00</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">
+                  This is an approximate cost. Final amount will be based on
+                  actual usage.
+                </p>
+              </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">
+              Payment Method
+            </h3>
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-6">
+              <p class="mb-4">
+                Enter your card details. Your card will be charged upon trip
+                completion.
+              </p>
+              <div class="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Card Number"
+                  class="w-full p-3 border border-gray-300 rounded-lg"
+                />
+                <div class="flex space-x-4">
+                  <input
+                    type="text"
+                    placeholder="MM/YY"
+                    class="w-1/2 p-3 border border-gray-300 rounded-lg"
+                  />
+                  <input
+                    type="text"
+                    placeholder="CVC"
+                    class="w-1/2 p-3 border border-gray-300 rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-between">
+              <button
+                onclick="prevStep(2)"
+                class="bg-gray-300 text-gray-800 font-bold py-3 px-8 rounded-lg hover:bg-gray-400 transition duration-300"
+              >
+                Back
+              </button>
+              <button
+                onclick="confirmBooking()"
+                class="bg-brand-yellow text-white font-extrabold py-3 px-8 rounded-lg shadow-lg hover:opacity-90 transition duration-300"
+              >
+                Confirm Booking
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Final Confirmation Screen -->
+        <div id="confirmation-screen" class="hidden text-center">
+          <div
+            class="bg-brand-teal text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <i data-lucide="check" class="w-16 h-16"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-brand-teal mb-2">
+            Booking Confirmed!
+          </h2>
+          <p class="text-gray-600 mb-6 text-lg">
+            Your equipment is on its way. You can track it in real-time.
+          </p>
+
+          <div
+            class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-6 text-left max-w-lg mx-auto"
+          >
+            <h3 class="font-bold text-lg mb-4">Trip Details</h3>
+            <div class="flex items-center space-x-4 mb-4">
+              <img
+                src="https://placehold.co/80x80/0c8a8a/FFFFFF?text=Driver"
+                class="w-20 h-20 rounded-full"
+                alt="Driver photo"
+              />
+              <div>
+                <p class="font-semibold" id="driver-name">Manish Kumar</p>
+                <p class="text-sm text-gray-600">
+                  JCB 3DX
+                  <span
+                    class="font-mono bg-gray-200 px-2 py-1 rounded"
+                    id="vehicle-number"
+                    >MH-01-AB-1234</span
+                  >
+                </p>
+                <p class="text-sm text-gray-600">
+                  Rating: 4.8
+                  <i
+                    data-lucide="star"
+                    class="w-4 h-4 inline-block text-yellow-400 fill-current"
+                  ></i>
+                </p>
+              </div>
+            </div>
+            <p class="text-lg">
+              Arriving in
+              <span id="eta" class="font-bold text-brand-teal">15 minutes</span
+              >.
+            </p>
+          </div>
+          <div
+            class="mb-6 h-64 md:h-80 bg-gray-200 rounded-lg max-w-lg mx-auto"
+          >
+            <div id="tracking-map"></div>
+          </div>
+          <a
+            href="index.html"
+            class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+            >Back to Home</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- Leaflet.js -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script>
+      lucide.createIcons();
+
+      let currentStep = 1;
+      let map, marker, trackingMap, trackingMarker;
+
+      const bookingData = {
+        location: "19.0760, 72.8777", // Default to Mumbai
+        address: "Mumbai, Maharashtra, India",
+        equipment: "",
+        duration: "Hourly",
+        durationValue: 1,
+      };
+
+      const equipmentTypes = [
+        { name: "JCB", icon: "tractor" },
+        { name: "Excavator", icon: "construction" },
+        { name: "Tipper", icon: "truck" },
+        { name: "Crane", icon: "move" },
+      ];
+
+      function initializeMap() {
+        if (map) return; // Initialize only once
+
+        const [lat, lng] = bookingData.location.split(",").map(Number);
+        map = L.map("map").setView([lat, lng], 13);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "© OpenStreetMap",
+        }).addTo(map);
+
+        marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+        marker.on("dragend", function (event) {
+          const position = marker.getLatLng();
+          const lat = position.lat.toFixed(4);
+          const lng = position.lng.toFixed(4);
+          bookingData.location = `${lat}, ${lng}`;
+          // A real app would use a reverse geocoding service here
+          bookingData.address = `Lat: ${lat}, Lng: ${lng}`;
+          document.getElementById("location").value = bookingData.address;
+        });
+      }
+
+      function initializeTrackingMap() {
+        if (trackingMap) {
+          const [lat, lng] = bookingData.location.split(",").map(Number);
+          trackingMap.setView([lat, lng], 14);
+          trackingMarker.setLatLng([lat, lng]);
+          return;
+        }
+
+        const [lat, lng] = bookingData.location.split(",").map(Number);
+        trackingMap = L.map("tracking-map").setView([lat, lng], 14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "© OpenStreetMap",
+        }).addTo(trackingMap);
+
+        const vehicleIcon = L.icon({
+          iconUrl: "https://placehold.co/40x40/0c8a8a/FFFFFF?text=JCB",
+          iconSize: [40, 40],
+          iconAnchor: [20, 20],
+          className: "rounded-full",
+        });
+
+        trackingMarker = L.marker([lat, lng], { icon: vehicleIcon })
+          .addTo(trackingMap)
+          .bindPopup("Your JCB is here.")
+          .openPopup();
+      }
+
+      function showStep(step) {
+        document
+          .querySelectorAll(".step")
+          .forEach((el) => el.classList.remove("active"));
+        document.getElementById(`step-${step}`).classList.add("active");
+
+        if (step === 1) {
+          setTimeout(() => map.invalidateSize(), 0);
+        }
+      }
+
+      function nextStep(step) {
+        if (currentStep === 1) {
+          bookingData.address = document.getElementById("location").value;
+        }
+        if (currentStep === 2 && !bookingData.equipment) {
+          alert("Please select an equipment type.");
+          return;
+        }
+        currentStep = step;
+        updateData();
+        showStep(currentStep);
+        if (currentStep === 3) {
+          updateSummary();
+        }
+      }
+
+      function prevStep(step) {
+        currentStep = step;
+        showStep(currentStep);
+      }
+
+      function updateData() {
+        bookingData.durationValue =
+          document.getElementById("duration-value").value;
+      }
+
+      function updateSummary() {
+        const summaryDiv = document.getElementById("booking-summary");
+
+        summaryDiv.innerHTML = `
+                <div class="space-y-3 text-gray-700">
+                    <div class="flex justify-between">
+                        <span class="font-semibold">Location:</span>
+                        <span class="text-right">${bookingData.address}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold">Equipment:</span>
+                        <span>${bookingData.equipment}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-semibold">Duration:</span>
+                        <span>${bookingData.durationValue} ${bookingData.duration}(s)</span>
+                    </div>
+                </div>
+            `;
+        const baseRates = { JCB: 50, Excavator: 60, Tipper: 40, Crane: 80 };
+        const durationMultipliers = {
+          Hourly: 1,
+          Daily: 8,
+          Weekly: 40,
+          Monthly: 160,
+        };
+        const fare =
+          (baseRates[bookingData.equipment] || 50) *
+          (durationMultipliers[bookingData.duration] || 1) *
+          bookingData.durationValue;
+        document.getElementById("fare-estimate").textContent = `$${fare.toFixed(
+          2
+        )}`;
+      }
+
+      function confirmBooking() {
+        document.getElementById("booking-form").classList.add("hidden");
+        document
+          .getElementById("confirmation-screen")
+          .classList.remove("hidden");
+        lucide.createIcons();
+        initializeTrackingMap();
+        setTimeout(() => trackingMap.invalidateSize(), 0);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const equipmentSelection = document.getElementById(
+          "equipment-selection"
+        );
+        equipmentTypes.forEach((eq) => {
+          const card = document.createElement("div");
+          card.className =
+            "equipment-card border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-brand-teal transition";
+          card.dataset.name = eq.name;
+          card.innerHTML = `
+                    <div class="bg-brand-yellow inline-block p-3 rounded-full mb-2">
+                        <i data-lucide="${eq.icon}" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h4 class="font-semibold">${eq.name}</h4>
+                `;
+          card.addEventListener("click", () => {
+            document
+              .querySelectorAll(".equipment-card")
+              .forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            bookingData.equipment = eq.name;
+          });
+          equipmentSelection.appendChild(card);
+        });
+
+        const durationTabs = document.querySelectorAll(".duration-tab");
+        durationTabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            durationTabs.forEach((t) => t.classList.remove("selected"));
+            tab.classList.add("selected");
+            bookingData.duration = tab.dataset.duration;
+            const unit =
+              tab.dataset.duration === "Hourly"
+                ? "Hours"
+                : tab.dataset.duration.replace("ly", "s");
+            document.getElementById("duration-unit").textContent = unit;
+          });
+        });
+        durationTabs[0].classList.add("selected");
+
+        lucide.createIcons();
+        showStep(1);
+        initializeMap();
+      });
+    </script>
+  </body>
+</html>

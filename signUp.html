@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partner Sign Up - Rent zoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        /* Colors extracted from the provided logo */
+        --brand-yellow: #f3b63a;
+        --brand-teal: #0c8a8a;
+        --brand-teal-dark: #0a7070;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f9fa;
+      }
+      .bg-brand-yellow {
+        background-color: var(--brand-yellow);
+      }
+      .bg-brand-teal {
+        background-color: var(--brand-teal);
+      }
+      .text-brand-yellow {
+        color: var(--brand-yellow);
+      }
+      .text-brand-teal {
+        color: var(--brand-teal);
+      }
+      .border-brand-teal {
+        border-color: var(--brand-teal);
+      }
+      .hover\:bg-brand-teal-dark:hover {
+        background-color: var(--brand-teal-dark);
+      }
+      .ring-brand-teal:focus {
+        --tw-ring-color: var(--brand-teal);
+      }
+      .form-input {
+        @apply w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-brand-teal focus:border-brand-teal transition;
+      }
+      .form-label {
+        @apply block text-sm font-medium text-gray-700 mb-1;
+      }
+      .file-upload-box {
+        @apply border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-brand-teal;
+      }
+      .file-upload-box.dragover {
+        border-color: var(--brand-teal);
+        background-color: #f0fafa;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <nav
+        class="container mx-auto px-6 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center">
+          <img
+            src="Screenshot 2025-09-30 193025.png"
+            alt="Rent zoo Logo"
+            class="h-12 w-auto"
+          />
+        </div>
+        <a
+          href="index.html"
+          class="text-gray-600 hover:text-brand-teal font-semibold"
+          >Back to Home</a
+        >
+      </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+      <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+        <h1 class="text-3xl md:text-4xl font-bold text-brand-teal mb-2">
+          Become a Rent zoo Partner
+        </h1>
+        <p class="text-gray-600 mb-8">
+          Join our network of professional drivers and equipment owners. Fill
+          out the form below to get started.
+        </p>
+
+        <form id="partner-form">
+          <div class="space-y-6">
+            <!-- Personal Information -->
+            <fieldset class="border-t border-gray-200 pt-6">
+              <legend class="text-xl font-semibold text-gray-800 mb-4">
+                Personal Information
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="full-name" class="form-label">Full Name</label>
+                  <input
+                    type="text"
+                    id="full-name"
+                    class="form-input"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="phone-number" class="form-label"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    id="phone-number"
+                    class="form-input"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="email" class="form-label">Email Address</label>
+                  <input type="email" id="email" class="form-input" required />
+                </div>
+                <div>
+                  <label for="address" class="form-label">Full Address</label>
+                  <input type="text" id="address" class="form-input" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Vehicle Information -->
+            <fieldset class="border-t border-gray-200 pt-6">
+              <legend class="text-xl font-semibold text-gray-800 mb-4">
+                Vehicle / Equipment Details
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="vehicle-type" class="form-label"
+                    >Equipment Type</label
+                  >
+                  <select id="vehicle-type" class="form-input">
+                    <option>JCB</option>
+                    <option>Excavator</option>
+                    <option>Tipper</option>
+                    <option>Crane</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="vehicle-number" class="form-label"
+                    >Vehicle Registration Number</label
+                  >
+                  <input
+                    type="text"
+                    id="vehicle-number"
+                    class="form-input"
+                    required
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Document Upload -->
+            <fieldset class="border-t border-gray-200 pt-6">
+              <legend class="text-xl font-semibold text-gray-800 mb-4">
+                Upload Documents
+              </legend>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="form-label">Driver's License</label>
+                  <div class="file-upload-box" id="license-dropzone">
+                    <input type="file" class="hidden" id="license-upload" />
+                    <i
+                      data-lucide="upload-cloud"
+                      class="w-10 h-10 mx-auto text-gray-400 mb-2"
+                    ></i>
+                    <p class="text-sm text-gray-500">
+                      Drag & drop or
+                      <span class="font-semibold text-brand-teal">browse</span>
+                    </p>
+                  </div>
+                  <div
+                    id="license-feedback"
+                    class="text-xs text-gray-500 mt-1"
+                  ></div>
+                </div>
+                <div>
+                  <label class="form-label"
+                    >Vehicle Registration Certificate (RC)</label
+                  >
+                  <div class="file-upload-box" id="rc-dropzone">
+                    <input type="file" class="hidden" id="rc-upload" />
+                    <i
+                      data-lucide="upload-cloud"
+                      class="w-10 h-10 mx-auto text-gray-400 mb-2"
+                    ></i>
+                    <p class="text-sm text-gray-500">
+                      Drag & drop or
+                      <span class="font-semibold text-brand-teal">browse</span>
+                    </p>
+                  </div>
+                  <div
+                    id="rc-feedback"
+                    class="text-xs text-gray-500 mt-1"
+                  ></div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-gray-200">
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="bg-brand-yellow text-white font-extrabold py-3 px-8 rounded-lg shadow-lg hover:opacity-90 transition duration-300 flex items-center"
+              >
+                Submit Application
+                <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="success-message" class="hidden text-center py-10">
+          <div
+            class="bg-brand-teal text-white w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <i data-lucide="check-circle" class="w-16 h-16"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-brand-teal mb-2">
+            Application Submitted!
+          </h2>
+          <p class="text-gray-600 mb-6 text-lg">
+            Thank you for your interest in partnering with Rent zoo. We will
+            review your application and get back to you within 3-5 business
+            days.
+          </p>
+          <a
+            href="index.html"
+            class="bg-brand-teal text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-brand-teal-dark transition duration-300"
+            >Back to Home</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+
+      const form = document.getElementById("partner-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        form.classList.add("hidden");
+        document.getElementById("success-message").classList.remove("hidden");
+        lucide.createIcons();
+      });
+
+      function setupDragAndDrop(dropzoneId, inputId, feedbackId) {
+        const dropzone = document.getElementById(dropzoneId);
+        const fileInput = document.getElementById(inputId);
+        const feedback = document.getElementById(feedbackId);
+
+        dropzone.addEventListener("click", () => fileInput.click());
+
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+
+        dropzone.addEventListener("dragleave", () => {
+          dropzone.classList.remove("dragover");
+        });
+
+        dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("dragover");
+          if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            updateFeedback(fileInput.files[0].name);
+          }
+        });
+
+        fileInput.addEventListener("change", () => {
+          if (fileInput.files.length) {
+            updateFeedback(fileInput.files[0].name);
+          }
+        });
+
+        function updateFeedback(fileName) {
+          feedback.innerHTML = `<i data-lucide="file-check-2" class="w-4 h-4 inline-block text-green-500 mr-1"></i> File selected: <strong>${fileName}</strong>`;
+          lucide.createIcons();
+        }
+      }
+
+      setupDragAndDrop(
+        "license-dropzone",
+        "license-upload",
+        "license-feedback"
+      );
+      setupDragAndDrop("rc-dropzone", "rc-upload", "rc-feedback");
+    </script>
+  </body>
+</html>
